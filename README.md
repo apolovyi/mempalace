@@ -1,12 +1,12 @@
 > [!CAUTION]
 > # 🚨 CRITICAL SECURITY WARNING: BEWARE OF SCAMS
 > **MemPalace has NO other official websites.**
-> 
+>
 > The **ONLY** official sources are:
 > 1. This **[GitHub repository](https://github.com/MemPalace/mempalace)**
 > 2. The **[PyPI package](https://pypi.org/project/mempalace/)**
 > 3. The docs at **[mempalaceofficial.com](https://mempalaceofficial.com)**
-> 
+>
 > **ANY other domain** (including `.tech`, `.net`, or other `.com` variants) is an **impostor** and may distribute **malware**. Do not download executables from untrusted sites. Details and timeline: [docs/HISTORY.md](docs/HISTORY.md).
 
 > [!IMPORTANT]
@@ -22,7 +22,7 @@
 
 # MemPalace
 
-Local-first AI memory. Verbatim storage, pluggable backend, 96.6% R@5 raw on LongMemEval — zero API calls.
+Local-first AI memory. Verbatim storage, pluggable backend, 96.6% R@5 raw on LongMemEval, with zero API calls.
 
 [![][version-shield]][release-link]
 [![][python-shield]][python-link]
@@ -37,7 +37,7 @@ Local-first AI memory. Verbatim storage, pluggable backend, 96.6% R@5 raw on Lon
 
 MemPalace stores your conversation history as verbatim text and retrieves
 it with semantic search. It does not summarize, extract, or paraphrase.
-The index is structured — people and projects become *wings*, topics
+The index is structured: people and projects become *wings*, topics
 become *rooms*, and original content lives in *drawers* — so searches
 can be scoped rather than run against a flat corpus.
 
@@ -119,7 +119,7 @@ generalisable figure.
 
 The rerank pipeline promotes the best candidate out of the top-20
 retrieved sessions using an LLM reader. It works with any reasonably
-capable model — we have reproduced it with Claude Haiku, Claude Sonnet,
+capable model; we have reproduced it with Claude Haiku, Claude Sonnet,
 and minimax-m2.7 via Ollama Cloud (no Anthropic dependency). The gap
 between raw and reranked is model-agnostic; we do not headline a "100%"
 number because the last 0.6% was reached by inspecting specific wrong
@@ -145,7 +145,7 @@ own research page for their published numbers.
 ```bash
 git clone https://github.com/MemPalace/mempalace.git
 cd mempalace
-uv sync --extra dev   # or: pip install -e ".[dev]"
+uv sync   # or: pip install --group dev -e .
 # see benchmarks/README.md for dataset download commands
 uv run python benchmarks/longmemeval_bench.py /path/to/longmemeval_s_cleaned.json
 ```
@@ -155,7 +155,7 @@ uv run python benchmarks/longmemeval_bench.py /path/to/longmemeval_s_cleaned.jso
 ## Knowledge graph
 
 MemPalace includes a temporal entity-relationship graph with validity
-windows — add, query, invalidate, timeline — backed by local SQLite.
+windows (add, query, invalidate, timeline), backed by local SQLite.
 Usage and tool reference:
 [mempalaceofficial.com/concepts/knowledge-graph](https://mempalaceofficial.com/concepts/knowledge-graph.html).
 
@@ -184,14 +184,14 @@ wire the hooks, back up existing JSONL transcripts, and backfill them with
 `mempalace mine ~/.claude/projects/ --mode convos`.
 
 For per-message recall on top of the file-level chunks the hooks produce,
-run `mempalace sweep <transcript-dir>` periodically — it stores one
+run `mempalace sweep <transcript-dir>` periodically; it stores one
 verbatim drawer per user/assistant message, idempotent and resume-safe.
 
 ---
 
 ## Requirements
 
-- Python 3.9+
+- Python 3.11.5+
 - A vector-store backend (ChromaDB by default)
 - ~300 MB disk for the embedding model. Onboarding (`python -m mempalace.onboarding`) offers `embeddinggemma-300m` (multilingual, 100+ languages, recommended) or `all-MiniLM-L6-v2` (English-only, ~30 MB). See the docstring at [`mempalace/embedding.py`](mempalace/embedding.py) for details and migration notes.
 
@@ -212,12 +212,12 @@ PRs welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
 
 <!-- Link Definitions -->
 [version-shield]: https://img.shields.io/badge/version-3.3.6-4dc9f6?style=flat-square&labelColor=0a0e14
 [release-link]: https://github.com/MemPalace/mempalace/releases
-[python-shield]: https://img.shields.io/badge/python-3.9+-7dd8f8?style=flat-square&labelColor=0a0e14&logo=python&logoColor=7dd8f8
+[python-shield]: https://img.shields.io/badge/python-3.11.5+-7dd8f8?style=flat-square&labelColor=0a0e14&logo=python&logoColor=7dd8f8
 [python-link]: https://www.python.org/
 [license-shield]: https://img.shields.io/badge/license-MIT-b0e8ff?style=flat-square&labelColor=0a0e14
 [license-link]: https://github.com/MemPalace/mempalace/blob/main/LICENSE

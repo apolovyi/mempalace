@@ -4,7 +4,7 @@ Give your AI a persistent memory -- mine projects and conversations into a searc
 
 ## Prerequisites
 
-- Python 3.9+
+- Python 3.11.5+
 - Codex CLI installed and configured
 - `uv tool install mempalace` (recommended) or `pip install mempalace`
 
@@ -46,7 +46,7 @@ cd mempalace
 uv tool install --editable .   # or: pip install -e .
 ```
 
-   Plain `uv sync` is **not** enough here — it installs the scripts into
+   Plain `uv sync` is **not** enough here: it installs the scripts into
    `.venv/bin/`, which Codex will not find unless you activate the venv
    before launching Codex.
 

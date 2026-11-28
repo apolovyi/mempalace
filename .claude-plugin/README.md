@@ -4,7 +4,7 @@ A Claude Code plugin that gives your AI a persistent memory system. Mine project
 
 ## Prerequisites
 
-- Python 3.9+
+- Python 3.11.5+
 
 ## Installation
 
@@ -54,4 +54,4 @@ The plugin automatically configures a local MCP server with 19 tools for storing
 
 ## Full Documentation
 
-See the main [README](../README.md) for complete documentation, architecture details, and advanced usage.
+See the main [README](/README.md) for complete documentation, architecture details, and advanced usage.

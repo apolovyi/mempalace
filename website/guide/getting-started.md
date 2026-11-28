@@ -17,7 +17,7 @@ The domain `mempalace.tech` is a **brand-squatting site** not affiliated with th
 
 ### Requirements
 
-- Python 3.9+
+- Python 3.11.5+
 - `chromadb>=0.5.0` (installed automatically)
 - `pyyaml>=6.0` (installed automatically)
 
@@ -28,12 +28,12 @@ No API key required for the core local workflow. After installation, the main st
 ```bash
 git clone https://github.com/MemPalace/mempalace.git
 cd mempalace
-uv sync --extra dev   # or: pip install -e ".[dev]"
+uv sync   # or: pip install --group dev -e .
 ```
 
 ## Quick Start
 
-Three steps: **init**, **mine**, **search**.
+Three steps: `init`, `mine`, `search`.
 
 ### 1. Initialize Your Palace
 
@@ -90,6 +90,6 @@ It calls `mempalace_search` automatically, gets verbatim results, and answers yo
 
 ## Next Steps
 
-- [Mining Your Data](/guide/mining) — deep dive into mining modes
+- [Mining Your Data](/guide/mining) — the mining modes and their options
 - [MCP Integration](/guide/mcp-integration) — connect to Claude, Codex, ChatGPT, Cursor, Gemini
 - [The Palace](/concepts/the-palace) — understand wings, rooms, halls, and tunnels

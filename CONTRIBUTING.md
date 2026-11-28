@@ -1,6 +1,6 @@
 # Contributing to MemPalace
 
-Thanks for wanting to help. MemPalace is open source and we welcome contributions of all sizes — from typo fixes to new features.
+Thanks for wanting to help. MemPalace is open source and we welcome contributions of all sizes, from typo fixes to new features.
 
 ## Getting Started
 
@@ -11,10 +11,10 @@ cd mempalace
 git remote add upstream https://github.com/MemPalace/mempalace.git
 
 # Recommended: uv (https://docs.astral.sh/uv/) handles the venv for you
-uv sync --extra dev
+uv sync
 
 # Or with pip in your own venv:
-# pip install -e ".[dev]"
+# pip install --group dev -e .
 
 # Activate pre-commit hooks (one-time, per clone)
 pre-commit install
@@ -49,7 +49,7 @@ def test_function_never_fabricates_output_on_random_input(s):
 
 Hypothesis generates hundreds of inputs per test and shrinks failing
 cases to a minimal counterexample. Useful any time a function returns
-`Optional[X]` or has a wide input domain — it catches the failure-space
+`Optional[X]` or has a wide input domain, since it catches the failure-space
 gaps that hand-written positive tests miss.
 
 ## Running Benchmarks
@@ -123,7 +123,7 @@ If you're planning a significant change, open an issue first to discuss the appr
 
 ## License
 
-MIT — your contributions will be released under the same license.
+MIT. Your contributions will be released under the same license.
 
 ## Git identity for contributions
 

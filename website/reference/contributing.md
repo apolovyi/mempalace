@@ -1,6 +1,6 @@
 # Contributing
 
-PRs welcome. MemPalace is open source and we welcome contributions of all sizes — from typo fixes to new features.
+PRs welcome. MemPalace is open source and we welcome contributions of all sizes, from typo fixes to new features.
 
 ## Getting Started
 
@@ -9,10 +9,10 @@ git clone https://github.com/MemPalace/mempalace.git
 cd mempalace
 
 # Recommended: uv (https://docs.astral.sh/uv/) manages the venv for you
-uv sync --extra dev
+uv sync
 
 # Or with pip in your own venv:
-# pip install -e ".[dev]"
+# pip install --group dev -e .
 ```
 
 ## Running Tests
@@ -83,4 +83,4 @@ If you're planning a significant change, open an issue first. Key principles:
 
 ## License
 
-MIT — your contributions will be released under the same license.
+MIT. Your contributions will be released under the same license.
