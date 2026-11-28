@@ -27,7 +27,6 @@ classifiers = [
 dependencies = [
     "chromadb>=1.5.4,<2",
     "pyyaml>=6.0,<7",
-    "tomli>=2.0.0; python_version < '3.11'",
     # Multilingual embedding model deps. Onboarding now offers the
     # embeddinggemma-300m ONNX model as the default for new installs, so
     # these are required core deps (not optional extras). The 300 MB ONNX
@@ -72,16 +71,15 @@ spellcheck = ["autocorrect>=2.0"]
 #   pip install mempalace[dml]       — DirectML (Windows AMD/Intel/NVIDIA)
 #   pip install mempalace[coreml]    — macOS Neural Engine
 # After install, set MEMPALACE_EMBEDDING_DEVICE=cuda|dml|coreml (or "auto").
-gpu = ["onnxruntime-gpu>=1.16"]
-dml = ["onnxruntime-directml>=1.16"]
-coreml = ["onnxruntime>=1.16"]
+gpu = ["onnxruntime-gpu>=1.16; sys_platform != 'darwin'"]
+dml = ["onnxruntime-directml>=1.16; sys_platform == 'win32'"]
+coreml = ["onnxruntime>=1.16; sys_platform == 'darwin'"]
 # Multilingual extra kept as a no-op alias for back-compat with
 # `pip install mempalace[multilingual]` — these deps now ship in core.
 multilingual = []
 # Binary-format extraction for `mempalace mine --mode extract`. Per-format
 # transformer routing: striprtf for .rtf, MarkItDown for .pdf/.docx/.pptx/
-# .xlsx/.epub. MarkItDown requires Python ≥ 3.10 (env marker ensures it
-# only installs where supported; Python 3.9 users still get RTF coverage).
+# .xlsx/.epub.
 extract = [
     "striprtf>=0.0.27",
     # Per PR #1555 review (Igor): bare ``markitdown`` is enough to import
@@ -91,7 +89,7 @@ extract = [
     # markitdown (EpubConverter uses beautifulsoup4, a base requirement),
     # so no [epub] sub-extra is needed (and none exists in 0.1.5). RTF is
     # covered by striprtf above.
-    "markitdown[docx,pdf,pptx,xlsx]>=0.1.5; python_version >= '3.10'",
+    "markitdown[docx,pdf,pptx,xlsx]>=0.1.5",
 ]
 
 [dependency-groups]

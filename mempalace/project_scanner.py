@@ -25,13 +25,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
-try:
-    import tomllib  # Python 3.11+
-except ImportError:  # pragma: no cover
-    try:
-        import tomli as tomllib  # Python 3.9/3.10 backport
-    except ImportError:
-        tomllib = None  # type: ignore
+import tomllib
 
 
 SKIP_DIRS = {
@@ -128,8 +122,6 @@ def _parse_package_json(path: Path) -> Optional[str]:
 
 
 def _parse_toml(path: Path) -> dict:
-    if tomllib is None:
-        return {}
     try:
         with open(path, "rb") as f:
             return tomllib.load(f)
