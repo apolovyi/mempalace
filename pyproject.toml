@@ -120,7 +120,6 @@ packages = ["mempalace"]
 [tool.ruff]
 extend = "~/.claude/python/ruff-base.toml"
 line-length = 100
-target-version = "py39"
 extend-exclude = ["benchmarks"]
 
 [tool.ruff.lint]
