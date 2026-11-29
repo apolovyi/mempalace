@@ -2332,7 +2332,6 @@ requires-dist = [
     { name = "soundfile", marker = "extra == 'multimodal'", specifier = ">=0.13.1" },
     { name = "striprtf", marker = "extra == 'extract'", specifier = ">=0.0.27" },
     { name = "tokenizers", specifier = ">=0.15" },
-    { name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2.0.0" },
     { name = "torch", marker = "extra == 'embeddinggemma2'", specifier = ">=2.14.0" },
     { name = "torch", marker = "extra == 'multimodal'", specifier = ">=2.14.0" },
     { name = "torchcodec", marker = "extra == 'multimodal'", specifier = ">=0.17.0" },

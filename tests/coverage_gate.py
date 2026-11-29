@@ -16,10 +16,7 @@ _PYPROJECT = Path(__file__).resolve().parents[1] / "pyproject.toml"
 
 
 def _load_toml(path: Path) -> dict[str, Any]:
-    try:
-        import tomllib
-    except ModuleNotFoundError:  # Python 3.9
-        import tomli as tomllib
+    import tomllib
 
     with path.open("rb") as handle:
         return tomllib.load(handle)

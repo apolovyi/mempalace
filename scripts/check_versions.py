@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Check release-version copies without importing or modifying MemPalace.
 
-Run ``python scripts/check_versions.py`` from any directory. Python 3.11+
-uses the standard-library TOML parser; older supported Python versions use
-MemPalace's existing ``tomli`` dependency. Optional GitHub report paths are
-appended to only; version sources are never rewritten.
+Run ``python scripts/check_versions.py`` from any directory. Optional GitHub
+report paths are appended to only; version sources are never rewritten.
 """
 
 import argparse
@@ -13,15 +11,10 @@ import html
 import json
 import re
 import sys
+import tomllib
 import unicodedata
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
-
-try:
-    import tomllib
-except ModuleNotFoundError:
-    import tomli as tomllib
-
 
 _CARGO_PACKAGES = ("mempalace-cli", "mempalace-core", "mempalace-py")
 

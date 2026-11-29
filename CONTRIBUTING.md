@@ -110,9 +110,7 @@ MemPalace workspace-package entries in `Cargo.lock`. Other dependency versions
 are outside this check.
 
 It reports missing, ambiguous or mismatched entries and exits with a nonzero
-status. It reads the release files without modifying them. On Python 3.10,
-it uses the `tomli` dependency installed with MemPalace; newer Python
-versions use the standard library TOML parser.
+status. It reads the release files without modifying them.
 
 The Version Guard workflow runs this check when guarded files change and on
 `v*` tag pushes. Stable tags must also match the reference version; prerelease

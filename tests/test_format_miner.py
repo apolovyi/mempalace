@@ -559,14 +559,14 @@ def test_extract_via_striprtf_live(tmp_path: Path):
 def test_extract_via_markitdown_live_pdf(tmp_path: Path):
     """End-to-end: real MarkItDown converts a real PDF blob to text.
 
-    Skipped if markitdown isn't installed (3.10+ only, optional extra).
+    Skipped if markitdown (an optional extra) isn't installed.
     Also skipped if only the placeholder ``markitdown`` package is present
     (the real Microsoft package exposes the ``MarkItDown`` class).
     """
     try:
         from markitdown import MarkItDown  # noqa: F401
     except ImportError:
-        pytest.skip("real Microsoft markitdown not installed (needs Python 3.10+)")
+        pytest.skip("real Microsoft markitdown not installed")
     from mempalace.format_miner import _extract_via_markitdown
 
     # Minimal valid PDF that contains the literal text "hello pdf"
@@ -1222,10 +1222,7 @@ def test_pyproject_extract_extra_pulls_markitdown_format_subdeps():
     which is a base requirement, not extra-gated), so neither needs a
     sub-extra here.
     """
-    try:
-        import tomllib  # 3.11+
-    except ImportError:  # pragma: no cover — only hit on 3.9/3.10
-        import tomli as tomllib  # type: ignore[import-not-found, no-redef]
+    import tomllib
 
     pyproject_path = Path(__file__).resolve().parent.parent / "pyproject.toml"
     with open(pyproject_path, "rb") as f:
