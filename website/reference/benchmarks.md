@@ -4,7 +4,7 @@ Curated summary of MemPalace's reproducible benchmark results. For the
 complete progression with every experiment, see
 [`benchmarks/BENCHMARKS.md`](https://github.com/MemPalace/mempalace/blob/main/benchmarks/BENCHMARKS.md).
 All headline numbers on this page are reproducible from the committed
-repository: datasets, scripts, and per-question result JSONLs are all
+repository — datasets, scripts, and per-question result JSONLs are all
 checked in.
 
 ## The Core Finding
@@ -14,7 +14,7 @@ it with the vector store's default embeddings. No extraction or
 summarisation step is required for that baseline, and it reproduces at
 **96.6% R@5** on LongMemEval with no LLM at any stage.
 
-## LongMemEval Retrieval Recall
+## LongMemEval — Retrieval Recall
 
 Retrieval recall asks: is the labelled session for this question inside
 the top-K retrieved sessions? It is not the same metric as end-to-end QA
@@ -53,7 +53,7 @@ quote when a single R@5 figure is needed for the hybrid pipeline.
 | Single-session preference | 93.3% | 30 |
 | Single-session assistant | 92.9% | 56 |
 
-## LoCoMo Retrieval Recall
+## LoCoMo — Retrieval Recall
 
 LoCoMo contains 1,986 questions across 10 long conversations (19–32
 sessions each).
@@ -65,10 +65,17 @@ sessions each).
 
 We do not publish a "100% R@10" headline for LoCoMo. A reported 100% in
 earlier drafts used `top_k=50`, which exceeds the per-conversation
-session count (19–32) — so the retrieval stage returns every session in
-every conversation by construction. That number measures an LLM's
-reading comprehension over the whole conversation, not retrieval. The
-honest retrieval-recall number for LoCoMo is the top-10 figure.
+session count (19–32) — so the unfiltered hybrid retrieval stage returns
+every session in every conversation by construction. That number measures
+evidence coverage of the whole conversation and does not assess an LLM's
+reading comprehension. The useful retrieval-recall comparison for
+LoCoMo is the top-10 figure.
+
+LoCoMo's `--llm-rerank` only reorders the already-selected results.
+Avg Recall checks which evidence IDs are present and ignores order,
+so reranking cannot change it. Omit the flag for recall-only comparisons
+to avoid extra LLM calls, latency, and any configured provider charges.
+Keep the mode, granularity, and top-k the same when comparing runs.
 
 ## Other Benchmarks
 
@@ -98,11 +105,11 @@ scripts in the repo; or pick the metric the other project publishes and
 compare on that. Each project's published source is the correct
 reference:
 
-- [Mastra: Observational Memory](https://mastra.ai/research/observational-memory)
+- [Mastra — Observational Memory](https://mastra.ai/research/observational-memory)
   (their published metric is binary QA accuracy with GPT-5-mini)
-- [Mem0 research](https://mem0.ai/research)
+- [Mem0 — Research](https://mem0.ai/research)
   (their published LoCoMo metric is end-to-end QA accuracy, not retrieval recall)
-- [Supermemory ASMR post](https://supermemory.ai/blog/we-broke-the-frontier-in-agent-memory-introducing-99-sota-memory-system/)
+- [Supermemory — ASMR post](https://supermemory.ai/blog/we-broke-the-frontier-in-agent-memory-introducing-99-sota-memory-system/)
   (their published metric is QA accuracy; authors explicitly frame the
   ensemble as an experimental proof-of-concept, not production)
 
@@ -113,7 +120,7 @@ Every benchmark runs deterministically from this repository.
 ```bash
 git clone https://github.com/MemPalace/mempalace.git
 cd mempalace
-uv sync   # or: pip install --group dev -e .
+uv sync --extra dev   # or: pip install -e ".[dev]"
 
 # LongMemEval — raw (96.6%)
 curl -fsSL -o /tmp/longmemeval_s_cleaned.json \
@@ -139,7 +146,7 @@ python benchmarks/longmemeval_bench.py /tmp/longmemeval_s_cleaned.json \
 Results are deterministic: same data, same script, same split seed →
 same score. The committed `benchmarks/results_*.jsonl` files include
 every question, every retrieved corpus id, and every score, so every
-individual answer is auditable, not just the aggregate.
+individual answer is auditable — not just the aggregate.
 :::
 
 For the complete progression (hybrid v1 → v4, diary mode, palace mode,

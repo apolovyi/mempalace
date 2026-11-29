@@ -1,5 +1,0 @@
-# chromadb: no fixed release exists; all four affect only the Chroma HTTP server and its auth providers, and mempalace only embeds chromadb.PersistentClient
-PYSEC-2026-311   # chromadb server pre-auth code injection via collections endpoint trust_remote_code; no server is run
-PYSEC-2026-3814  # chromadb server authenticated code injection; no server is run
-PYSEC-2026-3813  # chromadb server cross-tenant authorization bypass; no server or auth provider is used
-PYSEC-2026-3815  # chromadb SimpleRBACAuthorizationProvider ignores resource scope; provider is never configured

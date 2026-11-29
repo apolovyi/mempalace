@@ -4,7 +4,7 @@ MemPalace works natively with [Gemini CLI](https://github.com/google/gemini-cli)
 
 ## Prerequisites
 
-- Python 3.11.5+
+- Python 3.10+
 - Gemini CLI installed and configured
 
 ## Installation

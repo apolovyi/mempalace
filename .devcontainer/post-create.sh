@@ -3,9 +3,13 @@ set -euo pipefail
 
 echo "=== MemPalace Dev Container Setup ==="
 
-python -m pip install --upgrade pip
-pip install --group dev -e .
+pip install -e ".[dev]"
 
+# Match CI's ruff pin (pyproject only sets a floor; without this contributors
+# get a newer ruff locally than CI runs, causing phantom lint failures).
+pip install "ruff>=0.4.0,<0.5"
+
+pip install pre-commit
 pre-commit install
 
 echo ""
