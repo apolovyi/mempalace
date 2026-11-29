@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-Install the `mempalace` Python package (Python 3.10+):
+Install the `mempalace` Python package (Python 3.11.5+):
 
 ```bash
 uv tool install mempalace

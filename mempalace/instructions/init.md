@@ -7,7 +7,7 @@ stopping to report errors and attempt remediation before proceeding.
 
 Run `python3 --version` (or `python --version` on Windows) and confirm the
 version is 3.10 or higher. If Python is not found or the version is too old,
-tell the user they need Python 3.10+ installed and stop.
+tell the user they need Python 3.11.5+ installed and stop.
 
 ## Step 2: Check if mempalace is already installed
 
